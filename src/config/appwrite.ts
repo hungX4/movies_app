@@ -1,4 +1,4 @@
-import { Client, Databases, ID, Query } from "appwrite";
+import { Client, Account, Databases, ID, Query } from "appwrite";
 
 const DATABASE_ID = import.meta.env.VITE_APPWRITE_DATABASE_ID;
 const PROJECT_ID = import.meta.env.VITE_APPWRITE_PROJECT_ID;
@@ -41,10 +41,12 @@ export const getTrendingMovies = async () => {
         const results = await database.listDocuments(DATABASE_ID, COLUMN_ID, [
             Query.limit(5),
             Query.orderDesc("count")
-        ])
-
+        ]);
         return results.documents;
     } catch (error) {
         console.error(error)
     }
 }
+
+export const account = new Account(client);
+export { ID };
