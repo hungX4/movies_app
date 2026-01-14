@@ -36,7 +36,7 @@ function App() {
     <>
       <nav>
         {user && (
-          <button className="text-red-500" onClick={handleLogout}>Log Out</button>
+          <button className="text-red-500 border-2" onClick={handleLogout}>Log Out</button>
         )}
       </nav>
 
